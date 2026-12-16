@@ -156,14 +156,14 @@ const commands = {
     const build = () => {
       S().pinTabs([1, 2, 3, 4, 5, 6].map((i) => titled(home, `https://tile${i}.example/`, `Tile ${i}`)), true);
       if (tilesOnly) return;
-      S().pinTabs(["MLP One", "MLP Two", "MLP Three", "Deep Row", "Loose Row"].map((t) => titled(home, `https://${t.toLowerCase().replace(" ", "-")}.example/`, t)), true, true);
+      S().pinTabs(["Studio One", "Studio Two", "Studio Three", "Deep Row", "Loose Row"].map((t) => titled(home, `https://${t.toLowerCase().replace(" ", "-")}.example/`, t)), true, true);
       S().groupTabs([titled(home, "https://crew.example/a", "Crew A"), titled(home, "https://crew.example/b", "Crew B")], { pinned: true, name: "Crew" });
-      const mlp = L.newPinnedFolder(home, { name: "MLP", contents: ["MLP One", "MLP Two", "MLP Three"].map((t) => F.tabRef(tabByTitle(t))), rename: false });
-      L.setPinnedFolderEmoji("default", mlp, "🟡");
-      L.setPinnedFolderColor("default", mlp, "yellow");
-      L.newPinnedFolder(home, { name: "Inner", target: { parent: mlp }, contents: [F.tabRef(tabByTitle("Deep Row"))], rename: false });
+      const studio = L.newPinnedFolder(home, { name: "Studio", contents: ["Studio One", "Studio Two", "Studio Three"].map((t) => F.tabRef(tabByTitle(t))), rename: false });
+      L.setPinnedFolderEmoji("default", studio, "🟡");
+      L.setPinnedFolderColor("default", studio, "yellow");
+      L.newPinnedFolder(home, { name: "Inner", target: { parent: studio }, contents: [F.tabRef(tabByTitle("Deep Row"))], rename: false });
       const crew = Object.values(S().groups).find((g) => g.name === "Crew");
-      L.movePinnedNodes("default", [F.groupRef(crew)], { parent: mlp });
+      L.movePinnedNodes("default", [F.groupRef(crew)], { parent: studio });
     };
     if (!syncFirst) build();
     if (docs) {

@@ -717,28 +717,28 @@ test("a folder's icon and colour sync in a record of their own, next to its name
   const a = new Device("devA", folder);
   const b = new Device("devB", folder);
   pinRows(a, ["mail", "docs"]);
-  const id = a.with(() => L.newPinnedFolder(a.window, { name: "🟡 MLP", contents: [row("docs")], rename: false }));
+  const id = a.with(() => L.newPinnedFolder(a.window, { name: "🟡 Studio", contents: [row("docs")], rename: false }));
   await settled([a, b]);
   a.with(() => {
     L.setPinnedFolderEmoji("default", id, "🚀");
     L.setPinnedFolderColor("default", id, "yellow");
   });
   await settled([a, b]);
-  assert.deepEqual(looksOf(b), { "🟡 MLP": { emoji: "🚀", color: "yellow" } }, "B shows A's icon and colour, and the name stays as typed");
+  assert.deepEqual(looksOf(b), { "🟡 Studio": { emoji: "🚀", color: "yellow" } }, "B shows A's icon and colour, and the name stays as typed");
   assert.deepEqual(records(b)[`${PIN_FOLDER}a:${id}`], { e: "🚀", c: "yellow" });
   assert.deepEqual(Object.keys(records(b)[`${PIN_FOLDER}f:${id}`]).sort(), ["n", "p", "pos"], "the folder's own record keeps its old shape");
 
-  a.with(() => L.renamePinnedFolder("default", id, "MLP"));
+  a.with(() => L.renamePinnedFolder("default", id, "Studio"));
   b.with(() => L.setPinnedFolderColor("default", id, "green"));
   await settled([a, b]);
-  for (const d of [a, b]) assert.deepEqual(looksOf(d), { MLP: { emoji: "🚀", color: "green" } }, `${d.id}: a rename and a colour change made at once both stay`);
+  for (const d of [a, b]) assert.deepEqual(looksOf(d), { Studio: { emoji: "🚀", color: "green" } }, `${d.id}: a rename and a colour change made at once both stay`);
 
   b.with(() => {
     L.setPinnedFolderEmoji("default", id, null);
     L.setPinnedFolderColor("default", id, null);
   });
   await settled([b, a]);
-  assert.deepEqual(looksOf(a), { MLP: {} }, "removing both brings back the default folder on the other Mac");
+  assert.deepEqual(looksOf(a), { Studio: {} }, "removing both brings back the default folder on the other Mac");
   assert.equal(a.scope.records[`${PIN_FOLDER}a:${id}`].v, null);
 
   a.with(() => L.setPinnedFolderEmoji("default", id, "📚"));

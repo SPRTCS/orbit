@@ -89,7 +89,7 @@ struct TabPersistenceTests {
   @Test func pinTreeNestsFoldersGroupsAndTiles() {
     let tree = PinTree(space: PreviewSync.sampleSpaces[0])
     #expect(tree.tiles.map(\.title) == ["GitHub", "YouTube", "Gmail"])
-    #expect(tree.roots.map(\.id) == ["folder:f-reading", "folder:f-mlp", "t:8"])
+    #expect(tree.roots.map(\.id) == ["folder:f-reading", "folder:f-studio", "t:8"])
     guard case .folder(let reading, let children) = tree.roots[0] else {
       Issue.record("Expected the Reading folder")
       return
@@ -103,12 +103,12 @@ struct TabPersistenceTests {
     #expect(members.map(\.title) == ["The Verge", "Engadget"])
     #expect(dev.name == "Dev")
     #expect(devChildren.map(\.id) == ["t:7"])
-    guard case .folder(let mlp, let mlpChildren) = tree.roots[1] else {
-      Issue.record("Expected the MLP folder")
+    guard case .folder(let studio, let studioChildren) = tree.roots[1] else {
+      Issue.record("Expected the Studio folder")
       return
     }
-    #expect(mlp.name == "MLP")
-    #expect(mlpChildren.map(\.id) == ["t:12"])
+    #expect(studio.name == "Studio")
+    #expect(studioChildren.map(\.id) == ["t:12"])
   }
 
   @Test func pinTreeShowsEmptyFoldersAndSkipsEmptyRows() {

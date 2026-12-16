@@ -282,12 +282,12 @@ final class InteropTests: XCTestCase {
       let pins = space?.pins ?? []
       XCTAssertEqual(pins.filter(\.isTile).map(\.title), (1...6).map { "Tile \($0)" }, "syncFirst \(syncFirst)")
       assertSidebar(space, matches: mac["view"], "folders built \(syncFirst ? "after" : "before") sync was turned on")
-      XCTAssertEqual(pins.first { $0.title == "Deep Row" }?.folderPath, ["MLP", "Inner"])
-      XCTAssertEqual(pins.first { $0.title == "Crew A" }?.folderPath, ["MLP"])
-      let mlp = space?.folders.first { $0.name == "MLP" }
-      XCTAssertEqual(mlp?.emoji, "🟡")
-      XCTAssertEqual(mlp?.color, "yellow")
-      XCTAssertEqual(space?.folders.first { $0.name == "Inner" }?.path, ["MLP", "Inner"])
+      XCTAssertEqual(pins.first { $0.title == "Deep Row" }?.folderPath, ["Studio", "Inner"])
+      XCTAssertEqual(pins.first { $0.title == "Crew A" }?.folderPath, ["Studio"])
+      let studio = space?.folders.first { $0.name == "Studio" }
+      XCTAssertEqual(studio?.emoji, "🟡")
+      XCTAssertEqual(studio?.color, "yellow")
+      XCTAssertEqual(space?.folders.first { $0.name == "Inner" }?.path, ["Studio", "Inner"])
     }
   }
 
@@ -328,12 +328,12 @@ final class InteropTests: XCTestCase {
       let copied = try await copiedMac(originalWritesAfterCopy: writes)
       XCTAssertFalse(copied.sameDevice, "the copy takes a device id of its own")
       XCTAssertEqual(copied.collisions, 0, "no batch reuses a device and seq")
-      XCTAssertTrue(copied.mac["view"]?.serialized.contains("MLP") ?? false)
-      XCTAssertTrue(copied.original["view"]?.serialized.contains("MLP") ?? false, "the original Mac now gets the copy's folder")
+      XCTAssertTrue(copied.mac["view"]?.serialized.contains("Studio") ?? false)
+      XCTAssertTrue(copied.original["view"]?.serialized.contains("Studio") ?? false, "the original Mac now gets the copy's folder")
       XCTAssertEqual(Set(copied.pins.filter(\.isTile).map(\.title)), Set((1...6).map { "Tile \($0)" }))
-      XCTAssertEqual(copied.pins.first { $0.title == "Deep Row" }?.folderPath, ["MLP", "Inner"], "and so does the phone")
-      XCTAssertEqual(copied.pins.first { $0.title == "MLP One" }?.folderPath, ["MLP"])
-      XCTAssertEqual(copied.pins.first { $0.title == "Crew A" }?.folderPath, ["MLP"])
+      XCTAssertEqual(copied.pins.first { $0.title == "Deep Row" }?.folderPath, ["Studio", "Inner"], "and so does the phone")
+      XCTAssertEqual(copied.pins.first { $0.title == "Studio One" }?.folderPath, ["Studio"])
+      XCTAssertEqual(copied.pins.first { $0.title == "Crew A" }?.folderPath, ["Studio"])
     }
   }
 }

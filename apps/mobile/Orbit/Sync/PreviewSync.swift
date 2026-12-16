@@ -59,7 +59,7 @@ final class PreviewSync: OrbitSyncing {
   static let sampleFolders: [SyncedFolder] = [
     SyncedFolder(id: "f-reading", name: "Reading", path: ["Reading"], parentId: nil, emoji: "📚", color: "blue"),
     SyncedFolder(id: "f-dev", name: "Dev", path: ["Reading", "Dev"], parentId: "f-reading", emoji: nil, color: "#3EB489"),
-    SyncedFolder(id: "f-mlp", name: "MLP", path: ["MLP"], parentId: nil, emoji: nil, color: nil),
+    SyncedFolder(id: "f-studio", name: "Studio", path: ["Studio"], parentId: nil, emoji: nil, color: nil),
   ]
 
   static let sampleSpaces: [SyncedSpace] = [
@@ -74,7 +74,7 @@ final class PreviewSync: OrbitSyncing {
         SyncedPin(id: "t:5", title: "The Verge", url: url("https://www.theverge.com"), groupId: "g:1", folderPath: ["Reading"], folderId: "f-reading"),
         SyncedPin(id: "t:6", title: "Engadget", url: url("https://www.engadget.com"), groupId: "g:1", folderPath: ["Reading"], folderId: "f-reading"),
         SyncedPin(id: "t:7", title: "Swift Forums", url: url("https://forums.swift.org"), groupId: nil, folderPath: ["Reading", "Dev"], folderId: "f-dev"),
-        SyncedPin(id: "t:12", title: "MLP Portal", url: url("https://www.mlp.de"), groupId: nil, folderPath: ["MLP"], folderId: "f-mlp"),
+        SyncedPin(id: "t:12", title: "Project Board", url: url("https://example.com/board"), groupId: nil, folderPath: ["Studio"], folderId: "f-studio"),
         SyncedPin(id: "t:8", title: "Weather", url: url("https://weather.com"), groupId: nil, folderPath: []),
       ], folders: sampleFolders),
     SyncedSpace(

@@ -200,7 +200,7 @@ source of truth for the pins themselves, and the overlay only adds hierarchy, or
   `pinfolder`, id `pinfolder|<profile>|<folder>`) with only its emoji grid, search, an emoji typed into the search
   field as the first cell, and "Remove Icon". The emoji replaces the folder glyph; a colour tints the glyph, or,
   with an emoji, a rounded chip behind it (Dia shows a group's colour as a fill behind its header and keeps the icon
-  as is). The name is never touched, so a name like "🟡 MLP" stays as typed. A click on the glyph still
+  as is). The name is never touched, so a name like "🟡 Studio" stays as typed. A click on the glyph still
   collapses the folder: Ardia's group header (Dia's) doesn't open the picker from its icon either.
 - **Arc import** keeps Arc's pinned folders as pinned folders (with nesting and order) instead of bookmarks; they
   get no icon or colour (Arc folders have none).
